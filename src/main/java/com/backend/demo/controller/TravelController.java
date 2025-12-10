@@ -23,10 +23,8 @@ public class TravelController {
         this.travelService = travelService;
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @GetMapping
     public ResponseEntity<List<Travel>> getAllTravel() {
         List<Travel> listTravel = travelService.getAllTravel();
@@ -34,10 +32,8 @@ public class TravelController {
         return ResponseEntity.ok(listTravel);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @GetMapping("/{id}")
     public ResponseEntity<Travel> getTravelById(@PathVariable Long id) {
         Travel travel = travelService.getTravelById(id);
@@ -55,10 +51,8 @@ public class TravelController {
         return ResponseEntity.ok(listTravel);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Created"),
-            @ApiResponse(responseCode = "400", description = "Validation failed"),
-    })
+    @ApiResponse(responseCode = "201", description = "Created")
+    @ApiResponse(responseCode = "400", description = "Validation failed")
     @PostMapping
     public ResponseEntity<Travel> createTravel(@Valid @RequestBody Travel travel) { // Do not include idTravel in the payload
         Travel createdTravel = travelService.createTravel(travel);
@@ -70,11 +64,9 @@ public class TravelController {
         return ResponseEntity.created(location).build();
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "400", description = "Validation failed"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "400", description = "Validation failed")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @PutMapping("/{id}")
     public ResponseEntity<Travel> updateTravel(@PathVariable Long id, @Valid @RequestBody Travel travel) {
         Travel updatedTravel = travelService.updateTravel(id, travel);
@@ -82,10 +74,8 @@ public class TravelController {
         return ResponseEntity.ok(updatedTravel);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "No Content"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "204", description = "No Content")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deleteTravel(@PathVariable Long id) {
         travelService.deleteTravel(id);

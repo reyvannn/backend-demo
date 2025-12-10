@@ -17,6 +17,8 @@ import java.util.List;
 @Slf4j
 @Service
 public class PenumpangServiceImpl implements PenumpangService {
+    public static final String NOT_FOUND_PENUMPANG_ERROR = "Penumpang dengan id %s tidak ditemukan";
+
     private final PenumpangRepository penumpangRepository;
 
     public PenumpangServiceImpl(PenumpangRepository penumpangRepository) {
@@ -27,15 +29,14 @@ public class PenumpangServiceImpl implements PenumpangService {
     @Transactional
     @Cacheable("penumpangs_all")
     public List<Penumpang> getAllPenumpang() {
-        List<Penumpang> listPenumpang = penumpangRepository.findAll();
-        return listPenumpang;
+        return penumpangRepository.findAll();
     }
 
     @Override
     @Transactional
     @Cacheable(value = "penumpang_by_id", key = "#id")
     public Penumpang getPenumpangById(Long id) {
-        return penumpangRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Penumpang dengan id %s tidak ditemukan", id)));
+        return penumpangRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format(NOT_FOUND_PENUMPANG_ERROR, id)));
     }
 
     @Override
@@ -55,7 +56,7 @@ public class PenumpangServiceImpl implements PenumpangService {
     })
     public Penumpang updatePenumpang(Long id, Penumpang changes) {
         Penumpang existing = penumpangRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String.format("Penumpang dengan id %s tidak ditemukan", id)));
+                .orElseThrow(() -> new NotFoundException(String.format(NOT_FOUND_PENUMPANG_ERROR, id)));
         existing.setNama(changes.getNama());
         existing.setNomorTelepon(changes.getNomorTelepon());
 
@@ -73,7 +74,7 @@ public class PenumpangServiceImpl implements PenumpangService {
     public void deletePenumpang(Long id) {
         if (!penumpangRepository.existsById(id)) {
             log.debug("Penumpang dengan id {} tidak ditemukan", id);
-            throw new NotFoundException(String.format("Penumpang dengan id %s tidak ditemukan", id));
+            throw new NotFoundException(String.format(NOT_FOUND_PENUMPANG_ERROR, id));
         }
         penumpangRepository.deleteById(id);
         log.info("Penumpang dengan id {} berhasil dihapus", id);

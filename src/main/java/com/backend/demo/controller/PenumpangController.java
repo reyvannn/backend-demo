@@ -23,10 +23,8 @@ public class PenumpangController {
         this.penumpangService = penumpangService;
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @GetMapping
     public ResponseEntity<List<Penumpang>> getAllPenumpang() {
         List<Penumpang> listPenumpang = penumpangService.getAllPenumpang();
@@ -34,10 +32,8 @@ public class PenumpangController {
         return ResponseEntity.ok(listPenumpang);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @GetMapping("/{id}")
     public ResponseEntity<Penumpang> getPenumpangById(@PathVariable Long id) {
         Penumpang penumpang = penumpangService.getPenumpangById(id);
@@ -45,10 +41,8 @@ public class PenumpangController {
         return ResponseEntity.ok(penumpang);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Created"),
-            @ApiResponse(responseCode = "400", description = "Validation failed"),
-    })
+    @ApiResponse(responseCode = "201", description = "Created")
+    @ApiResponse(responseCode = "400", description = "Validation failed")
     @PostMapping
     public ResponseEntity<Penumpang> createPenumpang(@Valid @RequestBody Penumpang penumpang) { // Do not include idPenumpang in the payload
         Penumpang createdPenumpang = penumpangService.createPenumpang(penumpang);
@@ -60,11 +54,9 @@ public class PenumpangController {
         return ResponseEntity.created(location).build();
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "400", description = "Validation failed"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "400", description = "Validation failed")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @PutMapping("/{id}")
     public ResponseEntity<Penumpang> updatePenumpang(@PathVariable Long id, @Valid @RequestBody Penumpang penumpang) {
         Penumpang updatedPenumpang = penumpangService.updatePenumpang(id, penumpang);
@@ -72,10 +64,8 @@ public class PenumpangController {
         return ResponseEntity.ok(updatedPenumpang);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "No Content"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "204", description = "No Content")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deletePenumpang(@PathVariable Long id) {
         penumpangService.deletePenumpang(id);

@@ -23,10 +23,8 @@ public class TiketController {
         this.tiketService = tiketService;
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @GetMapping
     public ResponseEntity<List<Tiket>> getAllTiket() {
         List<Tiket> listTiket = tiketService.getAllTiket();
@@ -34,10 +32,8 @@ public class TiketController {
         return ResponseEntity.ok(listTiket);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @GetMapping("/{id}")
     public ResponseEntity<Tiket> getTiketById(@PathVariable Long id) {
         Tiket tiket = tiketService.getTiketById(id);
@@ -45,11 +41,9 @@ public class TiketController {
         return ResponseEntity.ok(tiket);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Created"),
-            @ApiResponse(responseCode = "400", description = "Validation failed"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "201", description = "Created")
+    @ApiResponse(responseCode = "400", description = "Validation failed")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @PostMapping
     public ResponseEntity<Tiket> createTiket(@Valid @RequestBody Tiket tiket) { // Do not include idTiket in the payload
         Tiket createdTiket = tiketService.createTiket(tiket);
@@ -61,11 +55,9 @@ public class TiketController {
         return ResponseEntity.created(location).build();
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "400", description = "Validation failed"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "200", description = "Success")
+    @ApiResponse(responseCode = "400", description = "Validation failed")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @PutMapping("/{id}")
     public ResponseEntity<Tiket> updateTiket(@PathVariable Long id, @Valid @RequestBody Tiket tiket) {
         Tiket updatedTiket = tiketService.updateTiket(id, tiket);
@@ -73,10 +65,8 @@ public class TiketController {
         return ResponseEntity.ok(updatedTiket);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "No Content"),
-            @ApiResponse(responseCode = "404", description = "Not Found")
-    })
+    @ApiResponse(responseCode = "204", description = "No Content")
+    @ApiResponse(responseCode = "404", description = "Not Found")
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deleteTiket(@PathVariable Long id) {
         tiketService.deleteTiket(id);

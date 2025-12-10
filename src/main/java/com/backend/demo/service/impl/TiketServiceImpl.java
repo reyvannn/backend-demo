@@ -21,6 +21,8 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TiketServiceImpl implements TiketService {
+    private static final String NOT_FOUND_TIKET_ERROR = "Tiket dengan id %s tidak ditemukan";
+
     private final TiketRepository tiketRepository;
     private final TravelRepository travelRepository;
     private final PenumpangRepository penumpangRepository;
@@ -36,7 +38,7 @@ public class TiketServiceImpl implements TiketService {
     @Transactional
     @Cacheable(value = "tiket_by_id", key = "#id")
     public Tiket getTiketById(Long id) {
-        return tiketRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Tiket dengan id %s tidak ditemukan", id)));
+        return tiketRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format(NOT_FOUND_TIKET_ERROR, id)));
     }
 
     @Override
@@ -57,7 +59,7 @@ public class TiketServiceImpl implements TiketService {
             @CacheEvict(value = "tikets_all", allEntries = true)
     })
     public Tiket updateTiket(Long id, Tiket changes) {
-        Tiket existing = tiketRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Tiket dengan id %s tidak ditemukan", id)));
+        Tiket existing = tiketRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format(NOT_FOUND_TIKET_ERROR, id)));
         existing.setJadwal(changes.getJadwal());
 
         Tiket updated = tiketRepository.save(existing);
@@ -73,8 +75,8 @@ public class TiketServiceImpl implements TiketService {
     })
     public void deleteTiket(Long id) {
         if (!tiketRepository.existsById(id)) {
-            log.debug("Tiket dengan id {} tidak ditemukan", id);
-            throw new NotFoundException(String.format("Tiket dengan id %s tidak ditemukan", id));
+            log.debug(String.format(NOT_FOUND_TIKET_ERROR, id));
+            throw new NotFoundException(String.format(NOT_FOUND_TIKET_ERROR, id));
         }
         log.info("Tiket dengan id {} berhasil dihapus", id);
         tiketRepository.deleteById(id);

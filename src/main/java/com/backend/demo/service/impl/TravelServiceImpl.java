@@ -16,6 +16,8 @@ import java.util.List;
 @Slf4j
 @Service
 public class TravelServiceImpl implements TravelService {
+    private static final String NOT_FOUND_TRAVEL_ERROR = "Travel dengan id %s tidak ditemukan";
+
     private final TravelRepository travelRepository;
 
     public TravelServiceImpl(TravelRepository travelRepository) {
@@ -44,7 +46,7 @@ public class TravelServiceImpl implements TravelService {
     @Transactional
     @Cacheable(value = "travel_by_id", key = "#id")
     public Travel getTravelById(Long id) {
-        return travelRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Travel dengan id %s tidak ditemukan", id)));
+        return travelRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format(NOT_FOUND_TRAVEL_ERROR, id)));
     }
 
     @Override
@@ -69,7 +71,7 @@ public class TravelServiceImpl implements TravelService {
             @CacheEvict(value = "travels_by_alamat", allEntries = true)
     })
     public Travel updateTravel(Long id, Travel changes) {
-        Travel existing = travelRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Travel dengan id %s tidak ditemukan", id)));
+        Travel existing = travelRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format(NOT_FOUND_TRAVEL_ERROR, id)));
         existing.setNamaTravel(changes.getNamaTravel());
         existing.setNomorTelepon(changes.getNomorTelepon());
         existing.setAlamat(changes.getAlamat());
@@ -91,7 +93,7 @@ public class TravelServiceImpl implements TravelService {
     public void deleteTravel(Long id) {
         if (!travelRepository.existsById(id)) {
             log.debug("Travel dengan id {} tidak ditemukan", id);
-            throw new NotFoundException(String.format("Travel dengan id %s tidak ditemukan", id));
+            throw new NotFoundException(String.format(NOT_FOUND_TRAVEL_ERROR, id));
         }
         log.info("Travel dengan id {} berhasil dihapus", id);
         travelRepository.deleteById(id);
