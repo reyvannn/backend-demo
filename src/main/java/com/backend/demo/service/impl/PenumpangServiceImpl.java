@@ -1,0 +1,81 @@
+package com.backend.demo.service.impl;
+
+import com.backend.demo.exception.NotFoundException;
+import com.backend.demo.model.Penumpang;
+import com.backend.demo.repository.PenumpangRepository;
+import com.backend.demo.service.PenumpangService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
+import org.springframework.data.crossstore.ChangeSetPersister;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Slf4j
+@Service
+public class PenumpangServiceImpl implements PenumpangService {
+    private final PenumpangRepository penumpangRepository;
+
+    public PenumpangServiceImpl(PenumpangRepository penumpangRepository) {
+        this.penumpangRepository = penumpangRepository;
+    }
+
+    @Override
+    @Transactional
+    @Cacheable("penumpangs_all")
+    public List<Penumpang> getAllPenumpang() {
+        List<Penumpang> listPenumpang = penumpangRepository.findAll();
+        return listPenumpang;
+    }
+
+    @Override
+    @Transactional
+    @Cacheable(value = "penumpang_by_id", key = "#id")
+    public Penumpang getPenumpangById(Long id) {
+        return penumpangRepository.findById(id).orElseThrow(() -> new NotFoundException(String.format("Penumpang dengan id %s tidak ditemukan", id)));
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = "penumpangs_all", allEntries = true)
+    public Penumpang createPenumpang(Penumpang penumpang) {
+        Penumpang created = penumpangRepository.save(penumpang);
+        log.info("Penumpang dengan id {} berhasil dibuat", created.getIdPenumpang());
+        return created;
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(value = "penumpang_by_id", key = "#id"),
+            @CacheEvict(value = "penumpangs_all", allEntries = true)
+    })
+    public Penumpang updatePenumpang(Long id, Penumpang changes) {
+        Penumpang existing = penumpangRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(String.format("Penumpang dengan id %s tidak ditemukan", id)));
+        existing.setNama(changes.getNama());
+        existing.setNomorTelepon(changes.getNomorTelepon());
+
+        Penumpang updated = penumpangRepository.save(existing);
+        log.info("Penumpang dengan id {} berhasil diperbarui", id);
+        return updated;
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(value = "penumpang_by_id", key = "#id"),
+            @CacheEvict(value = "penumpangs_all", allEntries = true)
+    })
+    public void deletePenumpang(Long id) {
+        if (!penumpangRepository.existsById(id)) {
+            log.debug("Penumpang dengan id {} tidak ditemukan", id);
+            throw new NotFoundException(String.format("Penumpang dengan id %s tidak ditemukan", id));
+        }
+        penumpangRepository.deleteById(id);
+        log.info("Penumpang dengan id {} berhasil dihapus", id);
+    }
+}
